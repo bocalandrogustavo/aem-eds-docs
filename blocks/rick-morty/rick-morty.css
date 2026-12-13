@@ -1,0 +1,43 @@
+.rick-morty.block {
+  width: 100%;
+}
+
+.rick-morty-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(240px, 1fr)
+  );
+  gap: 24px;
+}
+
+.rick-morty-card {
+  overflow: hidden;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.rick-morty-card__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.rick-morty-card__content {
+  padding: 16px;
+}
+
+.rick-morty-card__content h2 {
+  margin-top: 0;
+}
+
+.rick-morty-card__content p {
+  margin: 6px 0;
+}
+
+.rick-morty-error {
+  padding: 20px;
+  border: 1px solid #f00;
+}
