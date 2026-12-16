@@ -1,0 +1,32 @@
+.section.carousel-container:has(.carousel.hero) {
+  padding: 0;
+}
+
+.carousel-container .carousel-wrapper:has(.carousel.hero) {
+  max-width: unset;
+  padding: 0;
+}
+
+.hero .carousel-slides-container {
+    min-height: 60vh;
+
+    .carousel-slide {
+        min-height: 60vh;
+        position: relative;
+
+        .carousel-slide-image {
+            picture {
+                >img {
+                    object-fit: fill;
+                }
+            }
+        }
+
+        .carousel-slide-content {
+            position: absolute;
+            bottom: 0;
+            margin-bottom: 0;
+            margin-left: 0;
+        }
+    }
+}
