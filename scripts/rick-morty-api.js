@@ -2,10 +2,15 @@ let charactersPromise = null;
 
 export async function getCharacters(limit) {
   if (!charactersPromise) {
-    const isLocal = window.location.hostname === 'localhost';
-    const endpoint = isLocal
-      ? 'http://127.0.0.1:7676/api/characters'
-      : '/api/characters';
+    const { hostname } = window.location;
+
+    let endpoint = '/api/characters'; // Producción (dominio propio con CDN de AEM)
+
+    if (hostname === 'localhost' || hostname === '127.0.0.1') {
+      endpoint = 'http://127.0.0.1:7676/api/characters'; // Local
+    } else if (hostname.endsWith('.aem.page') || hostname.endsWith('.aem.live')) {
+      endpoint = 'https://publish-p48457-e2404515.adobeaemcloud.com/api/characters'; // Sandbox / EDS
+    }
 
     charactersPromise = fetch(endpoint)
       .then((res) => {
