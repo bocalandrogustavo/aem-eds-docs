@@ -45,4 +45,33 @@ export default async function decorate(block) {
   }
 
   block.replaceChildren(ul);
+
+  if (block.classList.contains('circle')) {
+    const items = [...ul.children];
+    const total = items.length;
+    const stepAngle = 360 / total;
+    let step = 0;
+
+    items.forEach((li, index) => {
+      li.style.setProperty('--card-angle', `${-90 + index * stepAngle}deg`);
+    });
+
+    const updateActive = () => {
+      const activeIndex = step % total;
+      items.forEach((li, idx) => {
+        li.classList.toggle('active', idx === activeIndex);
+      });
+      ul.style.setProperty('--orbit-angle', `${-step * stepAngle}deg`);
+    };
+
+    ul.addEventListener('click', (e) => {
+      const clickedCard = e.target.closest('li');
+      if (clickedCard && clickedCard.classList.contains('active')) {
+        step += 1;
+        updateActive();
+      }
+    });
+
+    updateActive();
+  }
 }
